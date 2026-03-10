@@ -216,10 +216,10 @@ def info(filepath):
     functions = get_functions(ast_node)
     classes = get_classes(ast_node)
     operations = get_operations(ast_node)
-    recursion_depth = get_operations.__globals__.get('get_recursion_depth')
-    if recursion_depth is None:
-        import src.parser as parser_module
-        recursion_depth = parser_module.get_recursion_depth(ast_node)
+
+    # Get recursion depth function and calculate depth
+    from src.parser import get_recursion_depth
+    recursion_depth = get_recursion_depth(ast_node)
 
     click.echo(f"CodeMelody Analysis: {filepath}")
     click.echo("=" * 40)
