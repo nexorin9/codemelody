@@ -1,0 +1,4 @@
+music21>=9.0
+lxml>=2.0
+click>=8.0
+pytest>=7.0
